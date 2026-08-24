@@ -13,9 +13,7 @@
 > git push -u origin main
 
 
-
 > Connect this Repo to Dagshub (Mlops Experiment Tracking)
-
 
 Steps to use DagsHub MLflow Tracking Server:
 
