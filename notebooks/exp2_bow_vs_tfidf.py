@@ -173,3 +173,7 @@ with mlflow.start_run(run_name="All Experiments") as parent_run:
                 print(f"Precision: {precision}")
                 print(f"Recall: {recall}")
                 print(f"F1 Score: {f1}")
+
+
+## Logistic Regression + BOW ----> Working Fine (Obtain Good Accuracy, Recall, Presicion and F1 Score)
+## Logistic Regression + TFIDF ----> Working Fine (Obtain Good Accuracy, Recall, Presicion and F1 Score)
