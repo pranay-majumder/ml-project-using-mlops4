@@ -122,11 +122,13 @@ This way, you can ensure that your Git repository contains the reproducible vers
 
 # Experiment Tracking (Phase 2):
 
+----
+
 - Write Exp 1 ---> Baseline Experiment (Notebook --> exp1_baseline_model.ipynb)
 
-- commit and push
+- commit and push (As we perform git push, it will autometicaly reflected on Dagshub)
 
-- Write Exp 2
+- Write Exp 2 ---> (Notebook --> exp2_bow_vs_tfidf.py)
 
 - commit and push
 
