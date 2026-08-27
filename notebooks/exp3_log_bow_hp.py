@@ -1,3 +1,7 @@
+
+## Experiment 3
+## ----------------------------------------------------------------------
+
 # Hyperparameter tuning
 
 import mlflow
@@ -112,9 +116,9 @@ with mlflow.start_run(run_name="Logistic_Regression_BoW"):
             mlflow.log_metric("rank_test_score", results["rank_test_score"][i])
 
     # Best model
-    best_model = grid_search.best_estimator_ ## Model
+    best_model = grid_search.best_estimator_ ## Best Model
     best_params = grid_search.best_params_
-    best_score = grid_search.best_score_
+    best_score = grid_search.best_score_ ## "f1 Score"
 
     # Test evaluation
     y_pred = best_model.predict(X_test)

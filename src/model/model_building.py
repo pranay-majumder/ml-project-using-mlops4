@@ -49,8 +49,10 @@ def train_model(X_train, y_train):
 def save_model(model, file_path):
     try:
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
+
         with open(file_path, "wb") as file:
             pickle.dump(model, file)
+            
         logger.debug("Model saved to %s", file_path)
     except Exception as e:
         logger.error("Error saving model: %s", e)

@@ -138,3 +138,33 @@ This way, you can ensure that your Git repository contains the reproducible vers
 
 ----------
 
+# Run DVC Pipeline for Data Versioning (Adding src)
+
+- dvc init (Run one Time only for any Repo)
+
+- add dvc remote (local)
+  dvc remote add -d myremote D:\MLOPS\DVC_Store_Mini_Project
+
+- Create a DVC Pipeline
+  dvc.yaml and params.yaml
+
+- dvc repro
+
+- dvc status/git status
+
+- git add . and git commit
+
+- dvc push and git push
+
+---------------
+
+###
+
+1. (mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote list
+myremote        D:\MLOPS\DVC_Store_Mini_Project (default)
+
+2. (mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote remove myremote
+
+3. mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote list
+
+

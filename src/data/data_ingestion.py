@@ -56,6 +56,7 @@ def preprocess_data(df: pd.DataFrame) -> pd.DataFrame:
 def save_data(train_data, test_data, data_path: str) -> None:
     try:
         raw_path = os.path.join(data_path, "raw_data")
+        ## Create Directory
         os.makedirs(raw_path, exist_ok=True)
         train_data.to_csv(os.path.join(raw_path, "train.csv"), index=False)
         test_data.to_csv(os.path.join(raw_path, "test.csv"), index=False)

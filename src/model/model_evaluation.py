@@ -88,12 +88,12 @@ def save_metrics(metrics, file_path):
         raise
 
 
-def save_model_info(run_id, model_path, file_path):
+def save_model_info(run_id, model_id, model_path, file_path):
     try:
         os.makedirs(os.path.dirname(file_path), exist_ok=True)
 
         with open(file_path, "w") as file:
-            json.dump({"run_id": run_id, "model_path": model_path}, file, indent=4)
+            json.dump({"run_id": run_id, "model_id": model_id, "model_path": model_path}, file, indent=4)
 
         logger.debug("Model info saved to %s", file_path)
 
@@ -106,29 +106,32 @@ def main():
     try:
         mlflow.set_experiment("dvc-pipeline-mini-project")
 
-        with mlflow.start_run() as run:
+        with mlflow.start_run(run_name="Bow_LOR_1") as run:
 
-            # Load model and test data
+            # Load model and Test Data
             model = load_model("./models/model.pkl")
             test_data = load_data("./data/feature_data/test_bow.csv")
 
             X_test, y_test = test_data.iloc[:, :-1].values, test_data.iloc[:, -1].values
 
-            # Evaluate model
+            # Evaluate Model
             metrics = evaluate_model(model, X_test, y_test)
 
-            # Save metrics
+            # Save Metrics
             save_metrics(metrics, "reports/metrics.json")
 
-            # Log metrics and parameters
+            # Log Metrics and Parameters
             mlflow.log_metrics(metrics)
+            # Log all Parameters
             mlflow.log_params(model.get_params())
 
             # Log model
-            mlflow.sklearn.log_model(model, "model")
+            model_info=mlflow.sklearn.log_model(model, "model")
+            model_id = model_info.model_id
 
             # Save and log model information
-            save_model_info(run.info.run_id, "model", "reports/model_info.json")
+            save_model_info(run.info.run_id, model_id, "model", "reports/model_info.json")
+
             mlflow.log_artifact("reports/metrics.json")
             mlflow.log_artifact("reports/model_info.json")
             mlflow.log_artifact("model_evaluation_errors.log")

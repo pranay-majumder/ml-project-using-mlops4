@@ -1,4 +1,7 @@
 
+## Experiment 2
+## ----------------------------------------------------------------------
+
 ## Bow vs Tfidf
 
 # Import necessary libraries
@@ -93,13 +96,14 @@ df['sentiment'] = df['sentiment'].replace({'sadness':0, 'happiness':1})
 # Set the experiment name
 mlflow.set_experiment("Bow vs TfIdf")
 
-# Define feature extraction methods
+# Define Feature Extraction Methods
 vectorizers = {
     'BoW': CountVectorizer(),
     'TF-IDF': TfidfVectorizer()
 }
 
-# Define algorithms
+
+# Define Algorithms
 algorithms = {
     'LogisticRegression': LogisticRegression(),
     'MultinomialNB': MultinomialNB(),
@@ -108,11 +112,13 @@ algorithms = {
     'GradientBoosting': GradientBoostingClassifier()
 }
 
-# Start the parent run
+# Start the Parent Run
 with mlflow.start_run(run_name="All Experiments") as parent_run:
-    # Loop through algorithms and feature extraction methods (Child Runs)
+
+    # Loop through Algorithms and Feature Extraction Methods (Child Runs)
     for algo_name, algorithm in algorithms.items():
         for vec_name, vectorizer in vectorizers.items():
+            
             with mlflow.start_run(run_name=f"{algo_name} with {vec_name}", nested=True) as child_run:
                 X = vectorizer.fit_transform(df['content'])
                 y = df['sentiment']
