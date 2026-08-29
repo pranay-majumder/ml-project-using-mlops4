@@ -163,8 +163,10 @@ This way, you can ensure that your Git repository contains the reproducible vers
 1. (mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote list
 myremote        D:\MLOPS\DVC_Store_Mini_Project (default)
 
+Basicaly if you want to use "AWS S3" as Remote Storage then at First you need to remove the Local Remote Storage.
+
 2. (mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote remove myremote
 
-3. mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote list
+3. (mlops_venv) PS D:\MLOPS\Lecture_18_Mini_Project> dvc remote list
 
 

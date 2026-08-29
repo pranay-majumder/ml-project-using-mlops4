@@ -58,6 +58,7 @@ def apply_bow(train_data, test_data, max_features):
         test_df = pd.DataFrame(X_test.toarray())
         test_df["label"] = test_data["sentiment"].values
 
+        ## It is Required During Prediction (vectorizer.pkl)
         os.makedirs("models", exist_ok=True)
         with open("models/vectorizer.pkl", "wb") as file:
             pickle.dump(vectorizer, file)

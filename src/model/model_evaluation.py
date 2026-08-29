@@ -106,7 +106,10 @@ def main():
     try:
         mlflow.set_experiment("dvc-pipeline-mini-project")
 
-        with mlflow.start_run(run_name="Bow_LOR_1") as run:
+        # Bow_LOR_1 ---> Normal Experiment Run (test_size: 0.2, max_features: 5000)
+        # Bow_LOR_2 ---> Run Experiment and Register Model (version 1, @champion) ((test_size: 0.2, max_features: 5000))
+        # Bow_LOR_3 ---> Run Experiment and Register Model (version 2, @candidate) ((test_size: 0.2, max_features: 4000))
+        with mlflow.start_run(run_name="Bow_LOR_3") as run:
 
             # Load model and Test Data
             model = load_model("./models/model.pkl")
@@ -126,6 +129,8 @@ def main():
             mlflow.log_params(model.get_params())
 
             # Log model
+            # Later we need "model_id" for Load model from "Model Registory" of Mlflow.
+            # For "Inference or Prediction" we need to load the Model.
             model_info=mlflow.sklearn.log_model(model, "model")
             model_id = model_info.model_id
 
